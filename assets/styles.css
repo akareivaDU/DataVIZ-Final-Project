@@ -1,0 +1,81 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap');
+
+:root {
+  --ink: #16213e;
+  --muted: #5b6478;
+  --paper: #f7f5f0;
+  --card: #ffffff;
+  --line: #e3e0d8;
+  --accent: #1b9e77;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page { max-width: 1180px; margin: 0 auto; padding: 32px 28px 64px; }
+
+/* Masthead */
+.masthead { border-bottom: 2px solid var(--ink); padding-bottom: 22px; margin-bottom: 28px; }
+.kicker {
+  font-family: 'Oswald', sans-serif; text-transform: uppercase;
+  letter-spacing: 0.18em; font-size: 12px; font-weight: 600;
+  color: var(--accent); margin: 0 0 6px;
+}
+.masthead h1 {
+  font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 56px;
+  line-height: 0.95; letter-spacing: -0.01em; margin: 0 0 14px;
+}
+.standfirst { max-width: 720px; font-size: 16px; line-height: 1.55; color: var(--muted); margin: 0; }
+
+/* Two-column shell */
+.layout { display: grid; grid-template-columns: 260px 1fr; gap: 32px; align-items: start; }
+
+/* Controls */
+.controls {
+  position: sticky; top: 24px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+  padding: 20px 18px;
+}
+.ctl-label {
+  display: block; font-family: 'Oswald', sans-serif; text-transform: uppercase;
+  letter-spacing: 0.1em; font-size: 12px; font-weight: 600; color: var(--ink);
+  margin: 18px 0 8px;
+}
+.ctl-label:first-child { margin-top: 0; }
+.ctl-help { font-size: 12px; line-height: 1.4; color: var(--muted); margin: 8px 0 0; }
+
+.radio label { display: block; font-size: 14px; padding: 3px 0; cursor: pointer; }
+.radio input { margin-right: 8px; accent-color: var(--accent); }
+
+/* Summary banner */
+.summary {
+  background: var(--ink); color: var(--paper); border-radius: 10px;
+  padding: 22px 24px; margin-bottom: 22px; line-height: 1.4;
+}
+.big-stat { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 40px; color: #fff; }
+.stat-context { font-size: 15px; color: #cfd4e0; }
+
+/* Plot grid */
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.grid > div {
+  background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 8px;
+}
+
+.footnote { font-size: 12px; line-height: 1.5; color: var(--muted); margin: 20px 2px 0; max-width: 820px; }
+
+/* Dropdown polish */
+.Select-control, .is-focused .Select-control { border-color: var(--line) !important; }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .controls { position: static; }
+  .grid { grid-template-columns: 1fr; }
+  .masthead h1 { font-size: 42px; }
+}
